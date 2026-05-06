@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خريطة التعلم الشاملة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c18;
+    --card: #0f1523;
+    --border: #1a2540;
+    --c1: #00d4ff;
+    --c2: #7c3aed;
+    --c3: #10b981;
+    --c4: #f59e0b;
+    --c5: #ef4444;
+    --c6: #f97316;
+    --c7: #ec4899;
+    --c8: #06b6d4;
+    --text: #e2e8f0;
+    --muted: #64748b;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 40% at 10% 10%, rgba(0,212,255,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 90%, rgba(124,58,237,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 50% 50%, rgba(16,185,129,0.03) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px 20px 100px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    padding: 5px 20px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .header h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(26px, 5.5vw, 50px);
+    font-weight: 900;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #fff 0%, var(--c1) 45%, var(--c2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+
+  .header-sub {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* TRACK LABELS */
+  .track-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 44px 0 18px;
+    animation: fadeRight 0.5s ease both;
+  }
+
+  .track-label-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to left, transparent, var(--border));
+  }
+
+  .track-label-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+
+  /* PHASE CARD */
+  .phase {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 20px;
+    position: relative;
+    animation: fadeRight 0.5s ease both;
+  }
+
+  .phase-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    position: relative;
+    z-index: 2;
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-top: 4px;
+  }
+
+  .phase-content {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .phase-content:hover { transform: translateX(-4px); }
+
+  .phase-content::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 18px;
+    pointer-events: none;
+  }
+  .phase-content:hover::after { opacity: 1; }
+
+  .phase-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .phase-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    opacity: 0.7;
+  }
+
+  .phase-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  .phase-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    border: 1px solid;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .phase-desc {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.85;
+    margin-bottom: 14px;
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+
+  .skill-pill {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 7px;
+    padding: 4px 11px;
+    font-size: 11px;
+    color: #cbd5e1;
+    font-weight: 500;
+  }
+
+  /* CERT BOX */
+  .cert-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 12px;
+  }
+
+  .cert-icon { font-size: 18px; flex-shrink: 0; }
+
+  .cert-info { flex: 1; }
+  .cert-name { font-size: 12px; font-weight: 700; color: #e2e8f0; }
+  .cert-by { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .cert-badge {
+    font-size: 9px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* CURRENT */
+  .current-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+
+  .pulse {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  /* CONNECTOR */
+  .connector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 8px 35px;
+  }
+
+  .connector-line {
+    width: 2px;
+    height: 24px;
+    opacity: 0.25;
+    margin-right: 24px;
+  }
+
+  .connector-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* TIP BOX */
+  .tip-box {
+    background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(0,212,255,0.06));
+    border: 1px solid rgba(124,58,237,0.2);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 12px 0 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .tip-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+  .tip-content { flex: 1; }
+  .tip-title { font-size: 12px; font-weight: 700; color: var(--c2); margin-bottom: 4px; }
+  .tip-text { font-size: 12px; color: #94a3b8; line-height: 1.8; }
+
+  /* FINAL */
+  .final-section {
+    margin-top: 40px;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(124,58,237,0.07), rgba(0,212,255,0.07));
+    border: 1px solid rgba(124,58,237,0.18);
+    border-radius: 20px;
+    text-align: center;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .final-section h3 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .final-section p { color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 20px; }
+
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  .path-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2e8f0;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .path-card:hover { transform: translateY(-3px); }
+  .path-card .path-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+  .path-card .path-label { color: var(--muted); font-size: 10px; margin-top: 3px; font-weight: 400; }
+
+  /* DELAYS */
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.1s; }
+  .d3 { animation-delay: 0.15s; }
+  .d4 { animation-delay: 0.2s; }
+  .d5 { animation-delay: 0.25s; }
+  .d6 { animation-delay: 0.3s; }
+  .d7 { animation-delay: 0.35s; }
+  .d8 { animation-delay: 0.4s; }
+  .d9 { animation-delay: 0.45s; }
+  .d10 { animation-delay: 0.5s; }
+  .d11 { animation-delay: 0.55s; }
+
+  /* COLOR HELPERS */
+  /* c1=cyan c2=purple c3=green c4=amber c5=red c6=orange c7=pink c8=sky */
+
+  .i1 { background: linear-gradient(135deg,rgba(0,212,255,.12),rgba(0,212,255,.22)); box-shadow:0 0 18px rgba(0,212,255,.15); }
+  .i2 { background: linear-gradient(135deg,rgba(124,58,237,.12),rgba(124,58,237,.22)); box-shadow:0 0 18px rgba(124,58,237,.15); }
+  .i3 { background: linear-gradient(135deg,rgba(16,185,129,.12),rgba(16,185,129,.22)); box-shadow:0 0 18px rgba(16,185,129,.15); }
+  .i4 { background: linear-gradient(135deg,rgba(245,158,11,.12),rgba(245,158,11,.22)); box-shadow:0 0 18px rgba(245,158,11,.15); }
+  .i5 { background: linear-gradient(135deg,rgba(239,68,68,.12),rgba(239,68,68,.22)); box-shadow:0 0 18px rgba(239,68,68,.15); }
+  .i6 { background: linear-gradient(135deg,rgba(249,115,22,.12),rgba(249,115,22,.22)); box-shadow:0 0 18px rgba(249,115,22,.15); }
+  .i7 { background: linear-gradient(135deg,rgba(236,72,153,.12),rgba(236,72,153,.22)); box-shadow:0 0 18px rgba(236,72,153,.15); }
+  .i8 { background: linear-gradient(135deg,rgba(6,182,212,.12),rgba(6,182,212,.22)); box-shadow:0 0 18px rgba(6,182,212,.15); }
+
+  .b1 { border-color:rgba(0,212,255,.25); }
+  .b2 { border-color:rgba(124,58,237,.25); }
+  .b3 { border-color:rgba(16,185,129,.25); }
+  .b4 { border-color:rgba(245,158,11,.25); }
+  .b5 { border-color:rgba(239,68,68,.25); }
+  .b6 { border-color:rgba(249,115,22,.25); }
+  .b7 { border-color:rgba(236,72,153,.25); }
+  .b8 { border-color:rgba(6,182,212,.25); }
+
+  .t1 { color:var(--c1); }
+  .t2 { color:var(--c2); }
+  .t3 { color:var(--c3); }
+  .t4 { color:var(--c4); }
+  .t5 { color:var(--c5); }
+  .t6 { color:var(--c6); }
+  .t7 { color:var(--c7); }
+  .t8 { color:var(--c8); }
+
+  .tag1 { background:rgba(0,212,255,.1); color:var(--c1); border-color:rgba(0,212,255,.3); }
+  .tag2 { background:rgba(124,58,237,.1); color:var(--c2); border-color:rgba(124,58,237,.3); }
+  .tag3 { background:rgba(16,185,129,.1); color:var(--c3); border-color:rgba(16,185,129,.3); }
+  .tag4 { background:rgba(245,158,11,.1); color:var(--c4); border-color:rgba(245,158,11,.3); }
+  .tag5 { background:rgba(239,68,68,.1); color:var(--c5); border-color:rgba(239,68,68,.3); }
+  .tag6 { background:rgba(249,115,22,.1); color:var(--c6); border-color:rgba(249,115,22,.3); }
+  .tag7 { background:rgba(236,72,153,.1); color:var(--c7); border-color:rgba(236,72,153,.3); }
+  .tag8 { background:rgba(6,182,212,.1); color:var(--c8); border-color:rgba(6,182,212,.3); }
+
+  .cb1 { background:rgba(0,212,255,.08); border-color:rgba(0,212,255,.2); color:var(--c1); }
+  .cb2 { background:rgba(124,58,237,.08); border-color:rgba(124,58,237,.2); color:var(--c2); }
+  .cb3 { background:rgba(16,185,129,.08); border-color:rgba(16,185,129,.2); color:var(--c3); }
+  .cb4 { background:rgba(245,158,11,.08); border-color:rgba(245,158,11,.2); color:var(--c4); }
+  .cb6 { background:rgba(249,115,22,.08); border-color:rgba(249,115,22,.2); color:var(--c6); }
+  .cb7 { background:rgba(236,72,153,.08); border-color:rgba(236,72,153,.2); color:var(--c7); }
+
+  .cbadge1 { background:rgba(0,212,255,.15); color:var(--c1); }
+  .cbadge3 { background:rgba(16,185,129,.15); color:var(--c3); }
+  .cbadge4 { background:rgba(245,158,11,.15); color:var(--c4); }
+  .cbadge6 { background:rgba(249,115,22,.15); color:var(--c6); }
+  .cbadge7 { background:rgba(236,72,153,.15); color:var(--c7); }
+
+  .pulse1 { background:var(--c1); }
+
+  .tl1 { background:linear-gradient(90deg,var(--c1),transparent); }
+  .tl6 { background:linear-gradient(90deg,var(--c6),transparent); }
+  .tl7 { background:linear-gradient(90deg,var(--c7),transparent); }
+  .tl3 { background:linear-gradient(90deg,var(--c3),transparent); }
+
+  /* track label colors */
+  .tlab1 { color:var(--c1); border-color:rgba(0,212,255,.3); background:rgba(0,212,255,.06); }
+  .tlab6 { color:var(--c6); border-color:rgba(249,115,22,.3); background:rgba(249,115,22,.06); }
+  .tlab7 { color:var(--c7); border-color:rgba(236,72,153,.3); background:rgba(236,72,153,.06); }
+  .tlab3 { color:var(--c3); border-color:rgba(16,185,129,.3); background:rgba(16,185,129,.06); }
+
+  .line1 { background:linear-gradient(to left,transparent,rgba(0,212,255,.15)); }
+  .line6 { background:linear-gradient(to left,transparent,rgba(249,115,22,.15)); }
+  .line7 { background:linear-gradient(to left,transparent,rgba(236,72,153,.15)); }
+  .line3 { background:linear-gradient(to left,transparent,rgba(16,185,129,.15)); }
+
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeRight { from{opacity:0;transform:translateX(16px)} to{opacity:1;transform:translateX(0)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">🗺️ Full Roadmap 2025</div>
+    <h1>خريطة التعلم الشاملة</h1>
+    <p class="header-sub">تحليل بيانات · أتمتة · مونتاج · تسويق — من الصفر للاحتراف</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TRACK 1: DATA ANALYSIS
+  ══════════════════════════════════════════ -->
+  <div class="track-label d1">
+    <div class="track-label-line line1"></div>
+    <div class="track-label-text tlab1">📊 مسار تحليل البيانات</div>
+    <div class="track-label-line line1"></div>
+  </div>
+
+  <!-- Phase 1: Excel -->
+  <div class="phase d1">
+    <div class="phase-icon i1">📊</div>
+    <div class="phase-content b1">
+      <div class="phase-top">
+        <div>
+          <div class="phase-num t1">المرحلة ١</div>
+          <div class="phase-title">Excel — الأساس</div>
+          <div class="phase-subtitle">McKinsey Academy / Coursera</div>
+        </div>
+        <span class="tag tag1">أنت هنا الآن ✦</span>
+      </div>
+      <p class="phase-desc">الخطوة الأولى والأهم. Excel بيعلمك تفكير البيانات قبل ما يعلمك الأدوات. ركز على Pivot Tables والـ Functions والـ Charts.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">Pivot Tables</span>
+        <span class="skill-pill">XLOOKUP / VLOOKUP</span>
+        <span class="skill-pill">Charts & Dashboards</span>
+        <span class="skill-pill">Data Cleaning</span>
+        <span class="skill-pill">Conditional Formatting</span>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">Excel Skills for Business — Macquarie University</div>
+          <div class="cert-by">Coursera Specialization · 4 كورسات</div>
+        </div>
+        <div class="cert-badge cbadge1">⭐ Top Cert</div>
+      </div>
+      <div class="current-badge cb1">
+        <div class="pulse pulse1"></div>
+        جاري التعلم الآن
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 2: Google DA -->
+  <div class="phase d2">
+    <div class="phase-icon i2">🔍</div>
+    <div class="phase-content b2">
+      <div class="phase-top">
+        <div>
+          <div class="phase-num t2">المرحلة ٢</div>
+          <div class="phase-title">Google Data Analytics Certificate</div>
+          <div class="phase-subtitle">Coursera — 8 Courses (النسخة الأصلية)</div>
+        </div>
+        <span class="tag tag2">التالي</span>
+      </div>
+      <p class="phase-desc">الكورس ده بيغطي كل حاجة: SQL, R, Tableau, وحالات حقيقية. ~6 شهور لو بتذاكر بانتظام.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">SQL Basics</span>
+        <span class="skill-pill">R Language</span>
+        <span class="skill-pill">Data Cleaning</span>
+        <span class="skill-pill">Tableau</span>
+        <span class="skill-pill">Case Studies</span>
+        <span class="skill-pill">Spreadsheets</span>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">Google Data Analytics Professional Certificate</div>
+          <div class="cert-by">Google via Coursera · معترف بيه من آلاف الشركات</div>
+        </div>
+        <div class="cert-badge cbadge3">⭐ Industry Standard</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 3: Google DA Advanced -->
+  <div class="phase d3">
+    <div class="phase-icon i3">🚀</div>
+    <div class="phase-content b3">
+      <div class="phase-top">
+        <div>
+          <div class="phase-num t3">المرحلة ٣</div>
+          <div class="phase-title">Google Advanced Data Analytics</div>
+          <div class="phase-subtitle">النسخة المحدثة — Python & Machine Learning Intro</div>
+        </div>
+        <span class="tag tag3">تعمق</span>
+      </div>
+      <p class="phase-desc">النسخة الجديدة بتضيف Python وإدخال للـ ML. بعد ما تخلصها هتبقى جاهز لأي مشروع تحليل بيانات حقيقي.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">Python Basics</span>
+        <span class="skill-pill">pandas & NumPy</span>
+        <span class="skill-pill">BigQuery</span>
+        <span class="skill-pill">Looker Studio</span>
+        <span class="skill-pill">Statistics</span>
+        <span class="skill-pill">Regression Models</span>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">Google Advanced Data Analytics Certificate</div>
+          <div class="cert-by">Google via Coursera · 7 كورسات</div>
+        </div>
+        <div class="cert-badge cbadge3">⭐ Top Cert</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 4: Python Deep -->
+  <div class="phase d4">
+    <div class="phase-icon i4">🐍</div>
+    <div class="phase-content b4">
+      <div class="phase-top">
+        <div>
+          <div class="phase-num t4">المرحلة ٤</div>
+          <div class="phase-title">Python للـ Data Analysis — تعمق</div>
+          <div class="phase-subtitle">Kaggle Learn (مجاني) / IBM Data Science on Coursera</div>
+        </div>
+        <span class="tag tag4">احترافي</span>
+      </div>
+      <p class="phase-desc">دلوقتي بتعمق في Python بجد. pandas وMatplotlib وSeaborn هيبقوا أدواتك الأساسية لأي تحليل.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">pandas & NumPy</span>
+        <span class="skill-pill">Matplotlib / Seaborn</span>
+        <span class="skill-pill">Plotly / Dash</span>
+        <span class="skill-pill">Jupyter Notebooks</span>
+        <span class="skill-pill">EDA</span>
+        <span class="skill-pill">scikit-learn Intro</span>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">IBM Data Science Professional Certificate</div>
+          <div class="cert-by">IBM via Coursera · 10 كورسات · معترف بيه جداً</div>
+        </div>
+        <div class="cert-badge cbadge4">⭐ IBM Certified</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 5: Portfolio -->
+  <div class="phase d5">
+    <div class="phase-icon i5">💼</div>
+    <div class="phase-content b5">
+      <div class="phase-top">
+        <div>
+          <div class="phase-num t5">المرحلة ٥</div>
+          <div class="phase-title">Portfolio + مشاريع حقيقية</div>
+          <div class="phase-subtitle">Kaggle Projects + GitHub + LinkedIn</div>
+        </div>
+        <span class="tag tag5">سوق العمل</span>
+      </div>
+      <p class="phase-desc">3–5 مشاريع حقيقية على Kaggle وحطهم على GitHub. البورتفوليو ده اللي هيجيبلك الشغل — مش الشهادات بس.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">Kaggle Competitions</span>
+        <span class="skill-pill">GitHub Portfolio</span>
+        <span class="skill-pill">README Files</span>
+        <span class="skill-pill">LinkedIn Optimization</span>
+        <span class="skill-pill">Storytelling with Data</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TRACK 2: AUTOMATION
+  ══════════════════════════════════════════ -->
+  <div class="track-label d6">
+    <div class="track-label-line line6"></div>
+    <div class="track-label-text tlab6">⚡ مسار الأتمتة — Automation</div>
+    <div class="track-label-line line6"></div>
+  </div>
+
+  <!-- TIP BOX -->
+  <div class="tip-box d6">
+    <div class="tip-icon">💡</div>
+    <div class="tip-content">
+      <div class="tip-title">نصيحة الاحتراف الحقيقي</div>
+      <div class="tip-text">ادمج Python مع n8n — استخدم n8n لإدارة الـ Workflow واستخدم عقدة <strong>Execute Command</strong> لتشغيل سكربتات Python عند الحاجة. ده اللي بيفرق المحترف عن الباقيين.</div>
+    </div>
+  </div>
+
+  <!-- Automation Phase 1: n8n -->
+  <div class="phase d6">
+    <div class="phase-icon i6">🔄</div>
+    <div class="phase-content b6">
+      <div class="phase-top">
+        <div>
+          <div class="phase-num t6">أتمتة · المرحلة ١</div>
+          <div class="phase-title">n8n — Workflow Automation</div>
+          <div class="phase-subtitle">n8n Academy (مجاني) + YouTube Official</div>
+        </div>
+        <span class="tag tag6">أبدأ هنا</span>
+      </div>
+      <p class="phase-desc">n8n هو أقوى أداة Workflow Automation مفتوحة المصدر. هتتعلم تربط بين الأدوات المختلفة وتشغل Python Scripts تلقائياً.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">Workflow Builder</span>
+        <span class="skill-pill">HTTP Request Node</span>
+        <span class="skill-pill">Execute Command Node</span>
+        <span class="skill-pill">Webhooks</span>
+        <span class="skill-pill">APIs Integration</span>
+        <span class="skill-pill">Scheduling</span>
+        <span class="skill-pill">Error Handling</span>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">n8n Certified Course — n8n Academy</div>
+          <div class="cert-by">n8n.io · مجاني · شهادة رسمية من الشركة</div>
+        </div>
+        <div class="cert-badge cbadge6">⭐ Official Cert</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Automation Phase 2: Make + Zapier -->
+  <div class="phase d7">
+    <div class="phase-icon i6">🔗</div>
+    <div class="phase-content b6">
+      <div class="phase-top">
+        <div>
+          <div class="phase-num t6">أتمتة · المرحلة ٢</div>
+          <div class="phase-title">Make (Integromat) + Zapier</div>
+          <div class="phase-subtitle">Make Academy + Zapier Learning Center</div>
+        </div>
+        <span class="tag tag6">تنوع الأدوات</span>
+      </div>
+      <p class="phase-desc">Make وZapier هما الأكثر استخداماً في الشركات. معرفتهم جنب n8n بيخليك تتعامل مع أي بيئة عمل.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">Make Scenarios</span>
+        <span class="skill-pill">Zapier Zaps</span>
+        <span class="skill-pill">Data Mapping</span>
+        <span class="skill-pill">Routers & Filters</span>
+        <span class="skill-pill">Google Sheets Integration</span>
+        <span class="skill-pill">Email Automation</span>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">Make Certified Expert + Zapier Certified</div>
+          <div class="cert-by">Make Academy & Zapier Learning Center · مجانية</div>
+        </div>
+        <div class="cert-badge cbadge6">⭐ Dual Cert</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Automation Phase 3: Python + n8n combo -->
+  <div class="phase d8">
+    <div class="phase-icon i6">🐍⚡</div>
+    <div class="phase-content b6">
+      <div class="phase-top">
+        <div>
+          <div class="phase-num t6">أتمتة · المرحلة ٣</div>
+          <div class="phase-title">Python Scripts داخل n8n — الدمج الاحترافي</div>
+          <div class="phase-subtitle">مشاريع حقيقية + YouTube</div>
+        </div>
+        <span class="tag tag6">احتراف كامل</span>
+      </div>
+      <p class="phase-desc">دلوقتي تدمج Python مع n8n باستخدام Execute Command Node. تقدر تشغل أي سكريبت تحليل بيانات تلقائياً ضمن Workflow كامل.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">Execute Command Node</span>
+        <span class="skill-pill">Python Scripts في n8n</span>
+        <span class="skill-pill">Automated Reports</span>
+        <span class="skill-pill">Email PDF Reports</span>
+        <span class="skill-pill">API Data Fetching</span>
+        <span class="skill-pill">Scheduled Analysis</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TRACK 3: VIDEO EDITING
+  ══════════════════════════════════════════ -->
+  <div class="track-label d8">
+    <div class="track-label-line line7"></div>
+    <div class="track-label-text tlab7">🎬 مسار المونتاج — Video Editing</div>
+    <div class="track-label-line line7"></div>
+  </div>
+
+  <!-- Video Phase 1: Premiere Pro -->
+  <div class="phase d8">
+    <div class="phase-icon i7">🎬</div>
+    <div class="phase-content b7">
+      <div class="phase-top">
+        <div>
+          <div class="phase-num t7">مونتاج · المرحلة ١</div>
+          <div class="phase-title">Adobe Premiere Pro — الأساس</div>
+          <div class="phase-subtitle">Adobe Learn (مجاني) + Coursera</div>
+        </div>
+        <span class="tag tag7">ابدأ هنا</span>
+      </div>
+      <p class="phase-desc">Premiere Pro هو المعيار الصناعي في مجال المونتاج الاحترافي. ابدأ بالأساسيات: Cut, Color, Audio, Export.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">Timeline Editing</span>
+        <span class="skill-pill">Color Grading</span>
+        <span class="skill-pill">Audio Mixing</span>
+        <span class="skill-pill">Transitions & Effects</span>
+        <span class="skill-pill">Export Settings</span>
+        <span class="skill-pill">Multicam Editing</span>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">Adobe Certified Professional — Premiere Pro</div>
+          <div class="cert-by">Adobe · معترف بيه صناعياً على مستوى عالمي</div>
+        </div>
+        <div class="cert-badge cbadge7">⭐ Adobe Official</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Phase 2: After Effects -->
+  <div class="phase d9">
+    <div class="phase-icon i7">✨</div>
+    <div class="phase-content b7">
+      <div class="phase-top">
+        <div>
+          <div class="phase-num t7">مونتاج · المرحلة ٢</div>
+          <div class="phase-title">After Effects — Motion Graphics</div>
+          <div class="phase-subtitle">Adobe Learn + School of Motion</div>
+        </div>
+        <span class="tag tag7">احترافي</span>
+      </div>
+      <p class="phase-desc">After Effects بيضيف البُعد التاني للمونتاج: Motion Graphics وVisual Effects. ده اللي بيميزك عن 90% من المونتيرين.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">Keyframing & Animation</span>
+        <span class="skill-pill">Motion Graphics</span>
+        <span class="skill-pill">Text Animation</span>
+        <span class="skill-pill">Green Screen</span>
+        <span class="skill-pill">Expressions</span>
+        <span class="skill-pill">3D Layers</span>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">Adobe Certified Professional — After Effects</div>
+          <div class="cert-by">Adobe · شهادة رسمية من Adobe</div>
+        </div>
+        <div class="cert-badge cbadge7">⭐ Adobe Official</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TRACK 4: MARKETING
+  ══════════════════════════════════════════ -->
+  <div class="track-label d9">
+    <div class="track-label-line line3"></div>
+    <div class="track-label-text tlab3">📣 مسار التسويق الرقمي</div>
+    <div class="track-label-line line3"></div>
+  </div>
+
+  <!-- Marketing Phase 1: Google Digital Marketing -->
+  <div class="phase d9">
+    <div class="phase-icon i3">📣</div>
+    <div class="phase-content b3">
+      <div class="phase-top">
+        <div>
+          <div class="phase-num t3">تسويق · المرحلة ١</div>
+          <div class="phase-title">Google Digital Marketing & E-commerce</div>
+          <div class="phase-subtitle">Google via Coursera · 7 كورسات</div>
+        </div>
+        <span class="tag tag3">ابدأ هنا</span>
+      </div>
+      <p class="phase-desc">الشهادة دي من Google بتغطي كل حاجة: SEO, SEM, Email Marketing, Analytics, وE-commerce. معترف بيها من كل الشركات.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">SEO & SEM</span>
+        <span class="skill-pill">Google Ads</span>
+        <span class="skill-pill">Email Marketing</span>
+        <span class="skill-pill">Social Media Marketing</span>
+        <span class="skill-pill">E-commerce</span>
+        <span class="skill-pill">Marketing Analytics</span>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">Google Digital Marketing & E-commerce Certificate</div>
+          <div class="cert-by">Google via Coursera · ~6 أشهر · من أقوى الشهادات</div>
+        </div>
+        <div class="cert-badge cbadge3">⭐ Google Certified</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marketing Phase 2: Meta Social Media -->
+  <div class="phase d10">
+    <div class="phase-icon i3">📱</div>
+    <div class="phase-content b3">
+      <div class="phase-top">
+        <div>
+          <div class="phase-num t3">تسويق · المرحلة ٢</div>
+          <div class="phase-title">Meta Social Media Marketing</div>
+          <div class="phase-subtitle">Meta via Coursera · 6 كورسات</div>
+        </div>
+        <span class="tag tag3">تخصص</span>
+      </div>
+      <p class="phase-desc">شهادة من Meta نفسها لـ Facebook وInstagram Marketing. تعلم إزاي تعمل Campaigns ناجحة وتقيسها صح.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">Facebook Ads Manager</span>
+        <span class="skill-pill">Instagram Marketing</span>
+        <span class="skill-pill">Content Strategy</span>
+        <span class="skill-pill">Ad Targeting</span>
+        <span class="skill-pill">Analytics & Reporting</span>
+        <span class="skill-pill">A/B Testing</span>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">Meta Social Media Marketing Professional Certificate</div>
+          <div class="cert-by">Meta via Coursera · شهادة رسمية من Meta</div>
+        </div>
+        <div class="cert-badge cbadge3">⭐ Meta Official</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marketing Phase 3: Data-Driven -->
+  <div class="phase d11">
+    <div class="phase-icon i3">📊📣</div>
+    <div class="phase-content b3">
+      <div class="phase-top">
+        <div>
+          <div class="phase-num t3">تسويق · المرحلة ٣</div>
+          <div class="phase-title">Data-Driven Marketing — دمج البيانات مع التسويق</div>
+          <div class="phase-subtitle">HubSpot Academy (مجاني) + Google Analytics</div>
+        </div>
+        <span class="tag tag3">القوة الكاملة</span>
+      </div>
+      <p class="phase-desc">دلوقتي بتدمج مهارات تحليل البيانات مع التسويق. ده هو الفرق الحقيقي — تسويق مبني على أرقام وليس تخمين.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">Google Analytics 4</span>
+        <span class="skill-pill">HubSpot CRM</span>
+        <span class="skill-pill">Marketing Funnels</span>
+        <span class="skill-pill">ROI Analysis</span>
+        <span class="skill-pill">Customer Segmentation</span>
+        <span class="skill-pill">Attribution Models</span>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">HubSpot Marketing Hub Certification + Google Analytics Cert</div>
+          <div class="cert-by">HubSpot Academy & Google · مجانيين · من أقوى الشهادات في السوق</div>
+        </div>
+        <div class="cert-badge cbadge3">⭐ Dual Cert</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL SECTION -->
+  <div class="final-section">
+    <h3>🏆 أنت بعد الخريطة دي</h3>
+    <p>هتبقى Rare Combination — شخص بيحلل البيانات، ويسوّقها صح، ويعمل مونتاج احترافي، ويأتمت كل حاجة.<br>الشركات بتدفع premium لأي حد عنده الكومبو ده.</p>
+    <div class="paths">
+      <div class="path-card" style="border-color:rgba(0,212,255,.2)">
+        <span class="path-icon">🤖</span>
+        AI Automation
+        <div class="path-label">n8n + Python + AI</div>
+      </div>
+      <div class="path-card" style="border-color:rgba(16,185,129,.2)">
+        <span class="path-icon">📈</span>
+        Growth Marketer
+        <div class="path-label">Data + Marketing</div>
+      </div>
+      <div class="path-card" style="border-color:rgba(236,72,153,.2)">
+        <span class="path-icon">🎬</span>
+        Content Creator
+        <div class="path-label">مونتاج + تسويق</div>
+      </div>
+      <div class="path-card" style="border-color:rgba(245,158,11,.2)">
+        <span class="path-icon">💼</span>
+        Freelancer
+        <div class="path-label">كل المهارات</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+  </html>
